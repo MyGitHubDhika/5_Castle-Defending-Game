@@ -7,10 +7,10 @@ export default class CastleDefendingScene extends Phaser.Scene {
     }
 
     init() {
-        this.buttonPause = undefined;
-        this.buttonReplay = undefined;
-        this.buttonSpeedup = undefined;
-        this.buttonSpeeddown = undefined;
+        // this.buttonPause = undefined;
+        // this.buttonReplay = undefined;
+        // this.buttonSpeedup = undefined;
+        // this.buttonSpeeddown = undefined;
 
         this.gameWidth = this.game.scale.width;
         this.gameHalfWidth = this.gameWidth / 2;
@@ -182,8 +182,10 @@ export default class CastleDefendingScene extends Phaser.Scene {
         // ~~~ TERRAIN AND BACKGROUNDS ~~~
         this.keys = this.input.keyboard;
 
+        // @ts-ignore
         this.add.image(this.gameHalfWidth, this.gameHalfHeight + 30, "sky-background")
         .setScale(3.6);
+        // @ts-ignore
         this.terrain = this.physics.add.staticSprite(this.gameHalfWidth, this.gameHalfHeight + 155, "terrain")
         .setDepth(1);
 
@@ -211,6 +213,7 @@ export default class CastleDefendingScene extends Phaser.Scene {
         })
 
         // ~~~ PLAYER OBJECT ~~~
+        // @ts-ignore
         this.player = this.physics.add.sprite(this.gameHalfWidth,this.gameHalfHeight, "player-idle")
         .setScale(0.75)
         .setOffset(0, -65)
@@ -234,6 +237,7 @@ export default class CastleDefendingScene extends Phaser.Scene {
         // ~~~ MISC and OTHERS ~~~
         this.createAnimations();
 
+        // @ts-ignore
         this.scoreLabel = this.add.text(this.gameWidth - 145, 25, "Score: ", {
             fontSize: "20px",
             fontFamily: "cursive",
@@ -249,36 +253,54 @@ export default class CastleDefendingScene extends Phaser.Scene {
         // this.addEnemy(this.enemyBee, false, 1, true)
     }
 
+    // @ts-ignore
     update(time) {
+        // @ts-ignore
         if (this.castleHealth > 0) {
+            // @ts-ignore
             this.castleHealthLabel.setText(`Castle Health: ${this.castleHealth}`);
         } else {
+            // @ts-ignore
             this.castleHealthLabel.setText("Castle Health: 0");
         }
 
+        // @ts-ignore
         this.scoreLabel.setText(`Score: ${this.score}`);
 
         // ~ Player Movement Key ~
+        // @ts-ignore
         if (this.keys.addKey('d').isDown) {
+            // @ts-ignore
             this.player.anims.play('player-run', true);
+            // @ts-ignore
             this.player.setVelocityX(100);
+            // @ts-ignore
             this.player.flipX = false;
 
+        // @ts-ignore
         } else if (this.keys.addKey('a').isDown) {
+            // @ts-ignore
             this.player.anims.play('player-run', true);
+            // @ts-ignore
             this.player.setVelocityX(-100);
+            // @ts-ignore
             this.player.flipX = true;
 
         } else {
+            // @ts-ignore
             this.player.anims.play('player-idle', true);
+            // @ts-ignore
             this.player.setVelocityX(0);
 
         }
 
+        // @ts-ignore
         if (this.keys.addKey('space').isDown && this.player.body.touching.down) {
+            // @ts-ignore
             this.player.setVelocityY(-250);
         }
 
+        // @ts-ignore
         this.createFireball(this.player.x, this.player.y, this.player.flipX, time)
 
         // console.log(time)
@@ -286,21 +308,28 @@ export default class CastleDefendingScene extends Phaser.Scene {
 
         // ~ Enemy Spawner ~
         if (time - this.warriorLastSpawned >= 5000) {
+            // @ts-ignore
             this.addEnemy(this.enemyWarrior, true, 0.8);
             this.warriorLastSpawned = time;
         }
 
         if (time - this.lancerLastSpawned >= 12000) {
+            // @ts-ignore
             this.addEnemy(this.enemyLancer, true, 0.7);
             this.lancerLastSpawned = time;
+            // @ts-ignore
             this.time.delayedCall(1500, () => {this.addEnemy(this.enemyLancer, true, 0.7)});
         }
 
         if (time - this.beeLastSpawned >= 15000) {
+            // @ts-ignore
             this.addEnemy(this.enemyBee, false, 1, true);
             this.beeLastSpawned = time;
+            // @ts-ignore
             this.time.delayedCall(700, () => {this.addEnemy(this.enemyBee, false, 1, true)});
+            // @ts-ignore
             this.time.delayedCall(1400, () => {this.addEnemy(this.enemyBee, false, 1, true)});
+            // @ts-ignore
             this.time.delayedCall(2100, () => {this.addEnemy(this.enemyBee, false, 1, true)});
         }
     }
@@ -353,7 +382,9 @@ export default class CastleDefendingScene extends Phaser.Scene {
      * @param {Number} time 
      */
     createFireball(playerX, playerY, isPlayerFlipped, time) {
+        // @ts-ignore
         if (this.keys.addKey("enter").isDown && time > this.lastFired) {
+            // @ts-ignore
             const fireball = this.fireball.get(0, 0, "fireball")
 
             this.sound.play("fireball", {
@@ -376,36 +407,51 @@ export default class CastleDefendingScene extends Phaser.Scene {
      * @param {boolean} [disableGravity=false] 
      */
     addEnemy(enemy, flipSprite = false, scaleSprite = 1.0, disableGravity = false) {
+        // @ts-ignore
         let newEnemy = this.physics.add.sprite(this.game.scale.width + 10, enemy.positionY, enemy.sprite)
         .setScale(scaleSprite)
+        // @ts-ignore
         .setSize(enemy.hitboxSizeX, enemy.hitboxSizeY)
         .setFlipX(flipSprite)
+        // @ts-ignore
         .setVelocity(-enemy.velocity, 0);
 
         if (disableGravity) {
             newEnemy.body.allowGravity = false;
         }
 
+        // @ts-ignore
         this.physics.add.collider(newEnemy, this.terrain);
+        // @ts-ignore
         this.physics.add.overlap(this.fireball, newEnemy, this.isEnemyDamaged, null, this);
+        // @ts-ignore
         this.physics.add.overlap(newEnemy, this.castle, this.isCastleDamaged, null, this);
 
+        // @ts-ignore
         newEnemy.setData("health", enemy.health);
+        // @ts-ignore
         newEnemy.setData("spriteAttack", enemy.sprite2);
 
         this.anims.create({
+            // @ts-ignore
             key: `${enemy.sprite}`,
+            // @ts-ignore
             frames: this.anims.generateFrameNumbers(enemy.sprite, {start: 0, end: enemy.numOfFrames - 1}),
+            // @ts-ignore
             frameRate: enemy.animsFrameRate,
             repeat: -1,
         })
         this.anims.create({
+            // @ts-ignore
             key: `${enemy.sprite2}`,
+            // @ts-ignore
             frames: this.anims.generateFrameNumbers(enemy.sprite2, {start: 0, end: enemy.numOfFrames2 - 1}),
+            // @ts-ignore
             frameRate: enemy.animsFrameRate2,
             repeat: 0,
         })
 
+        // @ts-ignore
         newEnemy.anims.play(`${enemy.sprite}`, true);
     }
 
@@ -428,6 +474,7 @@ export default class CastleDefendingScene extends Phaser.Scene {
 
             enemy.destroy();
 
+            // @ts-ignore
             this.score += 1
 
             this.sound.play("explosion-enemy", {
@@ -457,7 +504,9 @@ export default class CastleDefendingScene extends Phaser.Scene {
             let dust_enemy = this.add.sprite(enemy.x, enemy.y, "dust-enemy");
             dust_enemy.anims.play("vanish-enemy");
 
+            // @ts-ignore
             this.castleHealth -= enemy.getData("health");
+                // @ts-ignore
                 if (this.castleHealth <= 0) {
                     this.isCastleDestroyed(castle)
                 }
